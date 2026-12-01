@@ -301,8 +301,9 @@ export function initTables() {
  * cubejs's solve does); otherwise it goes on for shorter ones until `nodes` are spent. {moves, nodes}; moves null when
  * none fits maxLength.
  */
-export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } = {}) {
+export function solve(cube, { maxLength = 22, nodes = Infinity, first = false, timeLimit = Infinity } = {}) {
   initTables();
+  const startTime = Date.now();
   const flip0 = COORD.flip.get(cube);
   const twist0 = COORD.twist.get(cube);
   const frtobr0 = COORD.FRtoBR.get(cube);
@@ -324,6 +325,10 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
 
   function phase2(depth, togo, urtodf, urftodlf, frtobr, parity, last) {
     if (++spent > nodes) {
+      stop = true;
+      return false;
+    }
+    if ((spent & 0xFFFF) === 0 && Date.now() - startTime > timeLimit) {
       stop = true;
       return false;
     }
@@ -369,6 +374,10 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
 
   function phase1(depth, togo, flip, twist, slice, last) {
     if (++spent > nodes) {
+      stop = true;
+      return;
+    }
+    if ((spent & 0xFFFF) === 0 && Date.now() - startTime > timeLimit) {
       stop = true;
       return;
     }

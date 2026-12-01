@@ -47,18 +47,23 @@ for (const id of ids) {
     continue;
   }
 
-  // Two-phase fallback
+  // Two-phase fallback with time limit
   let bestMoves: number[] | null = null;
-  const budgets = [20_000_000, 70_000_000];
+  const TIME_LIMIT = 5000; // 5 seconds per instance
+  const startTime = Date.now();
+  let budget = 5_000_000;
   
-  for (const budget of budgets) {
-    const { moves } = solve(cube, { maxLength: 22, nodes: budget, first: false });
+  while (Date.now() - startTime < TIME_LIMIT) {
+    const remaining = TIME_LIMIT - (Date.now() - startTime);
+    const { moves } = solve(cube, { maxLength: 22, nodes: budget, first: false, timeLimit: remaining });
     if (moves && moves.length > 0) {
       if (!bestMoves || moves.length < bestMoves.length) {
         bestMoves = moves;
       }
     }
     if (bestMoves && bestMoves.length <= 17) break;
+    budget *= 2;
+    if (budget > 500_000_000) break;
   }
 
   if (bestMoves && bestMoves.length > 0) {
