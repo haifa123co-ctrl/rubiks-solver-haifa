@@ -389,3 +389,5 @@ export function solve(cube, { maxLength = 22, nodes = Infinity, first = false } 
   for (let d1 = 0; d1 < bestLen && !stop; d1++) phase1(0, d1, flip0, twist0, slice0, 6);
   return { moves: best, nodes: Math.min(spent, nodes) };
 }
+
+export { COORD, T, N_SLICE1, N_SLICE2, PARITY_MOVE, NEXT1, cornerParity };
