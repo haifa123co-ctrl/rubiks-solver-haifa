@@ -15,7 +15,7 @@ initTables();
 // Node budget: 60 seconds wall for 10 instances, so ~6s per instance
 // The solver counts nodes, not time. A typical search for ~20 moves takes ~100k nodes.
 // Let's allocate ~500k nodes per instance as a budget.
-const NODES_PER_INSTANCE = 5_000_000;
+const NODES_PER_INSTANCE = 100_000_000;
 
 const ids = readdirSync(I).sort();
 
