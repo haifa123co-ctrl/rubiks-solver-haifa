@@ -12,7 +12,7 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 initTables();
 
 const ids = readdirSync(I).sort();
-const NODES_PER_INSTANCE = 50_000_000;
+const NODES_PER_INSTANCE = 60_000_000;
 
 for (const id of ids) {
   const cubeTxt = readFileSync(join(I, id, 'cube.txt'), 'utf8').trim();
